@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#eef3f0" />
     <title>Алгебра 7 класс | Контрольный тест</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="shell">
       <section class="intro-panel" id="introPanel">
         <div class="intro-copy">
-          <p class="eyebrow">Алгебра · 7 класс</p>
+          <p class="eyebrow">Алгебра · 7Д класс</p>
           <h1>Контрольный тест по алгебраическим дробям</h1>
           <p class="lead">
-            10 заданий. После завершения отображается только итоговый балл.
-            При уходе из вкладки или окна браузера тест завершается автоматически.
+            10 заданий. На экране показывается один вопрос. После завершения отображается только итоговый балл.
           </p>
         </div>
 
@@ -30,28 +30,34 @@
           </label>
           <button class="primary-btn" type="submit">Начать тест</button>
           <p class="form-note">
-            Список учеников можно обновить позже в файле app.js.
+            При выходе из вкладки или окна браузера тест завершится автоматически.
           </p>
         </form>
       </section>
 
       <section class="test-panel hidden" id="testPanel" aria-live="polite">
         <header class="test-header">
-          <div>
+          <div class="test-title">
             <p class="eyebrow" id="studentBadge">Тест</p>
-            <h2>Выберите правильный ответ</h2>
+            <h2 id="questionCounter">Вопрос 1 из 10</h2>
           </div>
           <div class="progress-box">
-            <span id="answeredCount">0/10</span>
+            <span id="answeredCount">0/10 отвечено</span>
             <strong id="timer">00:00</strong>
           </div>
         </header>
 
-        <form id="quizForm" class="question-list"></form>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <form id="quizForm" class="question-stage"></form>
 
         <footer class="submit-row">
-          <p id="submitHint">Ответьте на вопросы и нажмите завершить.</p>
-          <button class="primary-btn" id="submitButton" type="button">Завершить тест</button>
+          <button class="secondary-btn" id="prevButton" type="button">Назад</button>
+          <p id="submitHint">Ответ можно изменить до завершения теста.</p>
+          <button class="primary-btn" id="nextButton" type="button">Далее</button>
+          <button class="primary-btn hidden" id="submitButton" type="button">Завершить тест</button>
         </footer>
       </section>
 
@@ -65,6 +71,7 @@
       </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

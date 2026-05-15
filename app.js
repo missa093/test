@@ -1,72 +1,102 @@
-const CLASSES = ["7А", "7Б", "7В", "7Г"];
+const CLASSES = ["7Д"];
 
 const STUDENTS_BY_CLASS = {
-  "7А": ["Иванов Иван", "Петрова Анна"],
-  "7Б": ["Сидоров Максим", "Ким Алина"],
-  "7В": ["Ахметов Данияр", "Смирнова Мария"],
-  "7Г": ["Кузнецова София", "Орлов Артем"],
+  "7Д": [
+    "Абылкаева Индира",
+    "Ахмадов Арман",
+    "Ахметов Султан",
+    "Баймурат Султан",
+    "Бах Владислав",
+    "Бекiш Асылжан",
+    "Жабыкбай Расул",
+    "Жусупов Радмир",
+    "Зубковская Кира",
+    "Измайлов Сергей",
+    "Ильиных Леонид",
+    "Кагабаева Малика",
+    "Каминский Сергей",
+    "Карелина Карина",
+    "Киреева Дильназ",
+    "Лукина Ангелина",
+    "Мауль Анжела",
+    "Миронов Марк",
+    "Михеева Анна",
+    "Омаров Алдияр",
+    "Оспанов Даниал",
+    "Пустякова Милена",
+    "Раимбердиева Парвина",
+    "Телегенев Жанат",
+    "Труха Максим",
+    "Шарипова Вера",
+    "Шикунова Дарья",
+  ],
 };
 
 const QUESTIONS = [
   {
     id: "q1",
     prompt: "Упростите выражение:",
-    formula: "3x²y / 6xy²",
-    options: ["xy / 2", "2x / y", "x / 2y", "1 / 2xy"],
+    formula: String.raw`\frac{3x^2y}{6xy^2}`,
+    options: [String.raw`\frac{xy}{2}`, String.raw`\frac{2x}{y}`, String.raw`\frac{x}{2y}`, String.raw`\frac{1}{2xy}`],
   },
   {
     id: "q2",
     prompt: "Выполните сложение дробей:",
-    formula: "2 / x + 5 / x",
-    options: ["10 / x", "7 / x", "7 / 2x", "x / 7"],
+    formula: String.raw`\frac{2}{x}+\frac{5}{x}`,
+    options: [String.raw`\frac{10}{x}`, String.raw`\frac{7}{x}`, String.raw`\frac{7}{2x}`, String.raw`\frac{x}{7}`],
   },
   {
     id: "q3",
     prompt: "Выполните вычитание дробей:",
-    formula: "7a / b - 3a / b",
-    options: ["10a / b", "4 / b", "4ab", "4a / b"],
+    formula: String.raw`\frac{7a}{b}-\frac{3a}{b}`,
+    options: [String.raw`\frac{10a}{b}`, String.raw`\frac{4}{b}`, "4ab", String.raw`\frac{4a}{b}`],
   },
   {
     id: "q4",
     prompt: "Упростите выражение:",
-    formula: "(x + 3) / (x² - 9)",
-    options: ["1 / (x - 3)", "1 / (x + 3)", "x - 3", "x + 3"],
+    formula: String.raw`\frac{x+3}{x^2-9}`,
+    options: [String.raw`\frac{1}{x-3}`, String.raw`\frac{1}{x+3}`, "x-3", "x+3"],
   },
   {
     id: "q5",
     prompt: "Выполните умножение дробей:",
-    formula: "(4a / 3b) · (9b² / 8a²)",
-    options: ["2a / 3b", "3a / 2b", "3b / 2a", "b / 6a"],
+    formula: String.raw`\frac{4a}{3b}\cdot\frac{9b^2}{8a^2}`,
+    options: [String.raw`\frac{2a}{3b}`, String.raw`\frac{3a}{2b}`, String.raw`\frac{3b}{2a}`, String.raw`\frac{b}{6a}`],
   },
   {
     id: "q6",
     prompt: "Выполните деление дробей:",
-    formula: "(5x / 6y) : (10x² / 9y²)",
-    options: ["4x / 3y", "3y / 4x", "15xy / 60", "3x / 4y"],
+    formula: String.raw`\frac{5x}{6y}:\frac{10x^2}{9y^2}`,
+    options: [String.raw`\frac{4x}{3y}`, String.raw`\frac{3y}{4x}`, String.raw`\frac{15xy}{60}`, String.raw`\frac{3x}{4y}`],
   },
   {
     id: "q7",
     prompt: "Упростите выражение:",
-    formula: "(x² - 4) / (x² + 4x + 4)",
-    options: ["(x + 2) / (x - 2)", "x - 2", "1", "(x - 2) / (x + 2)"],
+    formula: String.raw`\frac{x^2-4}{x^2+4x+4}`,
+    options: [String.raw`\frac{x+2}{x-2}`, "x-2", "1", String.raw`\frac{x-2}{x+2}`],
   },
   {
     id: "q8",
     prompt: "Выполните сложение дробей:",
-    formula: "3 / x + 2 / (x + 1)",
-    options: ["(5x + 1) / (x² + x)", "5 / (2x + 1)", "(5x + 3) / (x² + x)", "5 / (x + 1)"],
+    formula: String.raw`\frac{3}{x}+\frac{2}{x+1}`,
+    options: [
+      String.raw`\frac{5x+1}{x^2+x}`,
+      String.raw`\frac{5}{2x+1}`,
+      String.raw`\frac{5x+3}{x^2+x}`,
+      String.raw`\frac{5}{x+1}`,
+    ],
   },
   {
     id: "q9",
     prompt: "Упростите выражение:",
-    formula: "(2a²b / 3ab²)²",
-    options: ["2a / 3b", "4a² / 9b²", "4a / 9b", "9b² / 4a²"],
+    formula: String.raw`\left(\frac{2a^2b}{3ab^2}\right)^2`,
+    options: [String.raw`\frac{2a}{3b}`, String.raw`\frac{4a^2}{9b^2}`, String.raw`\frac{4a}{9b}`, String.raw`\frac{9b^2}{4a^2}`],
   },
   {
     id: "q10",
     prompt: "Выполните действия:",
-    formula: "((x² - 1) / (x² + 2x + 1)) · ((x + 1) / (x - 1))",
-    options: ["x + 1", "1 / (x + 1)", "x - 1", "1"],
+    formula: String.raw`\frac{x^2-1}{x^2+2x+1}\cdot\frac{x+1}{x-1}`,
+    options: ["x+1", String.raw`\frac{1}{x+1}`, "x-1", "1"],
   },
 ];
 
@@ -78,6 +108,7 @@ const state = {
   startedAt: null,
   timerId: null,
   answers: {},
+  currentQuestion: 0,
   antifraudReason: "",
 };
 
@@ -90,8 +121,12 @@ const elements = {
   studentSelect: document.querySelector("#studentSelect"),
   quizForm: document.querySelector("#quizForm"),
   studentBadge: document.querySelector("#studentBadge"),
+  questionCounter: document.querySelector("#questionCounter"),
   answeredCount: document.querySelector("#answeredCount"),
+  progressFill: document.querySelector("#progressFill"),
   timer: document.querySelector("#timer"),
+  prevButton: document.querySelector("#prevButton"),
+  nextButton: document.querySelector("#nextButton"),
   submitButton: document.querySelector("#submitButton"),
   submitHint: document.querySelector("#submitHint"),
   scoreTitle: document.querySelector("#scoreTitle"),
@@ -118,37 +153,58 @@ function populateStudents() {
     .join("");
 }
 
-function renderQuestions() {
-  elements.quizForm.innerHTML = QUESTIONS.map((question, index) => {
-    const options = question.options
-      .map(
-        (option, optionIndex) => `
-          <label class="option">
-            <input type="radio" name="${question.id}" value="${optionIndex}" />
-            <span>${escapeHtml(option)}</span>
-          </label>
-        `,
-      )
-      .join("");
+function renderMath() {
+  if (!window.katex) {
+    document.querySelectorAll("[data-latex]").forEach((node) => {
+      node.textContent = node.dataset.latex;
+    });
+    return;
+  }
 
-    return `
-      <article class="question-card">
-        <div class="question-title">
-          <span class="question-number">${index + 1}</span>
-          <div class="question-text">
-            <span>${escapeHtml(question.prompt)}</span>
-            <strong class="formula">${escapeHtml(question.formula)}</strong>
-          </div>
-        </div>
-        <div class="options">${options}</div>
-      </article>
-    `;
-  }).join("");
+  document.querySelectorAll("[data-latex]").forEach((node) => {
+    window.katex.render(node.dataset.latex, node, {
+      throwOnError: false,
+      displayMode: node.dataset.display === "true",
+    });
+  });
+}
+
+function renderCurrentQuestion() {
+  const question = QUESTIONS[state.currentQuestion];
+  const selectedAnswer = state.answers[question.id] || "";
+  const options = question.options
+    .map((option, optionIndex) => {
+      const value = String(optionIndex);
+      const checked = selectedAnswer === value ? "checked" : "";
+      return `
+        <label class="option">
+          <input type="radio" name="${question.id}" value="${value}" ${checked} />
+          <span class="option-math" data-latex="${escapeHtml(option)}"></span>
+        </label>
+      `;
+    })
+    .join("");
+
+  elements.quizForm.innerHTML = `
+    <article class="question-card">
+      <p class="question-prompt">${escapeHtml(question.prompt)}</p>
+      <div class="formula" data-display="true" data-latex="${escapeHtml(question.formula)}"></div>
+      <div class="options">${options}</div>
+    </article>
+  `;
+
+  elements.questionCounter.textContent = `Вопрос ${state.currentQuestion + 1} из ${QUESTIONS.length}`;
+  elements.prevButton.disabled = state.currentQuestion === 0;
+  elements.nextButton.classList.toggle("hidden", state.currentQuestion === QUESTIONS.length - 1);
+  elements.submitButton.classList.toggle("hidden", state.currentQuestion !== QUESTIONS.length - 1);
+  elements.progressFill.style.width = `${((state.currentQuestion + 1) / QUESTIONS.length) * 100}%`;
+  updateProgress();
+  renderMath();
 }
 
 function updateProgress() {
-  const answered = Object.keys(state.answers).length;
-  elements.answeredCount.textContent = `${answered}/${QUESTIONS.length}`;
+  const answered = Object.values(state.answers).filter(Boolean).length;
+  elements.answeredCount.textContent = `${answered}/${QUESTIONS.length} отвечено`;
 }
 
 function updateTimer() {
@@ -159,12 +215,11 @@ function updateTimer() {
   elements.timer.textContent = `${minutes}:${seconds}`;
 }
 
-function collectAnswers() {
-  const formData = new FormData(elements.quizForm);
-  state.answers = QUESTIONS.reduce((result, question) => {
-    result[question.id] = formData.get(question.id) || "";
-    return result;
-  }, {});
+function saveCurrentAnswer() {
+  const question = QUESTIONS[state.currentQuestion];
+  const selected = new FormData(elements.quizForm).get(question.id);
+  if (selected === null) return;
+  state.answers[question.id] = selected;
   updateProgress();
 }
 
@@ -179,10 +234,16 @@ function startTest(event) {
   elements.studentBadge.textContent = `${state.studentClass} · ${state.studentName}`;
   elements.introPanel.classList.add("hidden");
   elements.testPanel.classList.remove("hidden");
-  renderQuestions();
-  updateProgress();
+  renderCurrentQuestion();
   updateTimer();
   state.timerId = setInterval(updateTimer, 1000);
+}
+
+function goToQuestion(nextIndex) {
+  saveCurrentAnswer();
+  state.currentQuestion = Math.max(0, Math.min(nextIndex, QUESTIONS.length - 1));
+  renderCurrentQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function submitResult(reason = "manual") {
@@ -191,7 +252,7 @@ async function submitResult(reason = "manual") {
   state.completed = true;
   state.antifraudReason = reason;
   clearInterval(state.timerId);
-  collectAnswers();
+  saveCurrentAnswer();
 
   const payload = {
     className: state.studentClass,
@@ -258,7 +319,9 @@ function handleWindowBlur() {
 
 elements.classSelect.addEventListener("change", populateStudents);
 elements.startForm.addEventListener("submit", startTest);
-elements.quizForm.addEventListener("change", collectAnswers);
+elements.quizForm.addEventListener("change", saveCurrentAnswer);
+elements.prevButton.addEventListener("click", () => goToQuestion(state.currentQuestion - 1));
+elements.nextButton.addEventListener("click", () => goToQuestion(state.currentQuestion + 1));
 elements.submitButton.addEventListener("click", () => submitResult("manual"));
 document.addEventListener("visibilitychange", handleVisibilityExit);
 window.addEventListener("blur", handleWindowBlur);
