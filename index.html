@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef3f0" />
+    <title>Алгебра 7 класс | Контрольный тест</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro-panel" id="introPanel">
+        <div class="intro-copy">
+          <p class="eyebrow">Алгебра · 7 класс</p>
+          <h1>Контрольный тест по алгебраическим дробям</h1>
+          <p class="lead">
+            10 заданий. После завершения отображается только итоговый балл.
+            При уходе из вкладки или окна браузера тест завершается автоматически.
+          </p>
+        </div>
+
+        <form class="start-card" id="startForm">
+          <label>
+            <span>Класс</span>
+            <select id="classSelect" required></select>
+          </label>
+          <label>
+            <span>Ученик</span>
+            <select id="studentSelect" required></select>
+          </label>
+          <button class="primary-btn" type="submit">Начать тест</button>
+          <p class="form-note">
+            Список учеников можно обновить позже в файле app.js.
+          </p>
+        </form>
+      </section>
+
+      <section class="test-panel hidden" id="testPanel" aria-live="polite">
+        <header class="test-header">
+          <div>
+            <p class="eyebrow" id="studentBadge">Тест</p>
+            <h2>Выберите правильный ответ</h2>
+          </div>
+          <div class="progress-box">
+            <span id="answeredCount">0/10</span>
+            <strong id="timer">00:00</strong>
+          </div>
+        </header>
+
+        <form id="quizForm" class="question-list"></form>
+
+        <footer class="submit-row">
+          <p id="submitHint">Ответьте на вопросы и нажмите завершить.</p>
+          <button class="primary-btn" id="submitButton" type="button">Завершить тест</button>
+        </footer>
+      </section>
+
+      <section class="result-panel hidden" id="resultPanel">
+        <p class="eyebrow">Результат отправлен</p>
+        <h2 id="scoreTitle">Ваш балл: 0 из 10</h2>
+        <p id="resultText">
+          Правильные ответы не показываются. Если тест был завершён из-за выхода из браузера,
+          результат засчитан автоматически.
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
